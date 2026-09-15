@@ -87,7 +87,8 @@
 <div class="lead">
   <strong>한 줄 요약.</strong> WearCast 는 계정도 서버도 없습니다. 여러분의 피드백과 학습
   데이터는 <strong>휴대폰을 벗어나지 않습니다.</strong> 밖으로 나가는 것은 날씨 예보를 받을 때의
-  <strong>좌표</strong>와, 지도 그림을 받을 때의 <strong>지역 칸 번호</strong>뿐입니다.
+  <strong>좌표</strong>, 지도 그림을 받을 때의 <strong>지역 칸 번호</strong>, 그리고 주소를 직접
+  입력했을 때 그 <strong>주소 글자</strong>뿐입니다.
 </div>
 
 <h3>수집하는 정보</h3>
@@ -95,6 +96,8 @@
 <table>
   <tr><th>정보</th><th>어디에 저장되나</th><th>밖으로 나가나</th></tr>
   <tr><td>집 위치 좌표</td><td>휴대폰 안에만</td><td><strong>예</strong> — 예보를 받을 때 Open-Meteo 로 (아래 참고)</td></tr>
+  <tr><td>직장 위치 좌표 (선택)</td><td>휴대폰 안에만</td><td><strong>예</strong> — 집에서 멀 때만, 같은 방식으로</td></tr>
+  <tr><td>직접 입력한 주소</td><td><strong>저장하지 않습니다</strong></td><td><strong>예</strong> — 좌표로 바꿀 때 한 번 (아래 3번)</td></tr>
   <tr><td>출퇴근 시각, 스타일, 단위 등 설정</td><td>휴대폰 안에만</td><td>아니오</td></tr>
   <tr><td>저녁 피드백 기록(“추웠/딱좋/더웠”)</td><td>휴대폰 안에만</td><td>아니오</td></tr>
   <tr><td>개인 체감 보정값</td><td>휴대폰 안에만</td><td>아니오</td></tr>
@@ -104,13 +107,15 @@
 <p><strong>계정이 없습니다.</strong> 이메일, 이름, 전화번호, 광고 식별자를 수집하지 않습니다.
 분석 도구(애널리틱스)나 광고 SDK를 넣지 않았습니다. 크래시 리포트도 보내지 않습니다.</p>
 
-<h3>밖으로 나가는 것 — 정확히 두 가지</h3>
+<h3>밖으로 나가는 것 — 이 셋뿐입니다</h3>
 <p><strong>1. 날씨 예보 (Open-Meteo)</strong><br>
 예보를 받으려면 어디 날씨인지 알려야 합니다. 여러분이 설정한 집 좌표를
 <a href="https://open-meteo.com" rel="noopener">Open-Meteo</a> 로 보냅니다. 소수점 넷째 자리까지만
 보내며(약 11m), 계정·기기 식별자·피드백은 함께 보내지 않습니다. Open-Meteo 의 처리 방침은
 <a href="https://open-meteo.com/en/terms" rel="noopener">open-meteo.com/en/terms</a> 를 따릅니다.
-기본적으로 3시간에 한 번, 앱을 쓰는 동안과 위젯 갱신 시에만 요청합니다.</p>
+기본적으로 3시간에 한 번, 앱을 쓰는 동안과 위젯 갱신 시에만 요청합니다. 직장 위치를 넣었고
+집에서 20km 넘게 떨어져 있으면 그 좌표로도 한 번 더 받습니다(가까우면 같은 예보 격자라
+요청하지 않습니다).</p>
 
 <p><strong>2. 지도 그림 (OpenStreetMap)</strong><br>
 설정 화면의 집 위치 지도는 <a href="https://www.openstreetmap.org" rel="noopener">OpenStreetMap</a>
@@ -119,18 +124,26 @@
 그림 위에 <strong>휴대폰이 직접</strong> 그립니다. 확대하면 그 칸이 좁아지고, 화면에 현재 칸 크기를
 표시합니다. 집 위치를 바꾸지 않는 한 그림은 한 번만 받습니다.</p>
 
+<p><strong>3. 주소 검색 (휴대폰의 지도 서비스)</strong><br>
+“주소로 찾기”에 입력한 글자는 좌표로 바꾸기 위해 <strong>휴대폰 운영체제의 지도 서비스</strong>로
+전달됩니다(안드로이드 Geocoder). 같은 서비스가 좌표를 동네 이름으로 바꾸는 데도 쓰입니다.
+<strong>이 요청은 여러분이 주소를 입력하거나 위치를 새로 정할 때만</strong> 일어납니다.
+입력한 주소는 <strong>앱에 저장되지 않습니다.</strong> 앱이 남기는 것은 좌표와, 거기서 다시 뽑은
+거친 지명(“Dacula, Georgia” 수준)뿐입니다. 번지·도로명은 어디에도 남지 않습니다. 주소를
+입력하고 싶지 않다면 “현재 위치로 설정”을 쓰시면 됩니다 — 그 경우 주소 글자는 나가지 않습니다.</p>
+
 <h3>권한</h3>
 <div class="scroll">
 <table>
   <tr><th>권한</th><th>왜</th></tr>
-  <tr><td>대략적인 위치</td><td>집 위치를 한 번 정할 때. 정밀 위치는 요청하지 않습니다</td></tr>
+  <tr><td>대략적인 위치</td><td>집(그리고 원하면 직장) 위치를 정할 때. 정밀 위치는 요청하지 않습니다</td></tr>
   <tr><td>알림</td><td>아침 브리핑과 저녁 피드백 요청</td></tr>
   <tr><td>인터넷</td><td>예보·지도 받기</td></tr>
   <tr><td>부팅 완료 수신</td><td>휴대폰을 껐다 켜도 알림 시각이 유지되도록</td></tr>
 </table>
 </div>
 <p>위치는 <strong>여러분이 “현재 위치로 설정”을 누를 때만</strong> 읽습니다. 앱은 위치를 계속
-추적하지 않습니다. 원하시면 GPS 대신 좌표를 직접 입력할 수도 있습니다.</p>
+추적하지 않습니다. 원하시면 GPS 대신 주소나 좌표를 직접 입력할 수도 있습니다.</p>
 
 <h3>데이터 보관과 삭제</h3>
 <p>모든 데이터는 휴대폰 안에만 있습니다. <strong>앱을 삭제하면 전부 사라집니다.</strong>
@@ -152,8 +165,9 @@
 <div class="lead">
   <strong>In one line.</strong> WearCast has no accounts and no servers of our own. Your feedback
   and learned settings <strong>never leave your phone.</strong> The only things that go out are the
-  <strong>coordinates</strong> used to fetch a weather forecast, and a <strong>map tile number</strong>
-  used to draw the map picture.
+  <strong>coordinates</strong> used to fetch a weather forecast, a <strong>map tile number</strong>
+  used to draw the map picture, and — only if you type one — the <strong>address text</strong> you
+  search for.
 </div>
 
 <h3>What we collect</h3>
@@ -161,6 +175,8 @@
 <table>
   <tr><th>Data</th><th>Where it is stored</th><th>Does it leave the phone?</th></tr>
   <tr><td>Home coordinates</td><td>On your phone only</td><td><strong>Yes</strong> — to fetch forecasts (see below)</td></tr>
+  <tr><td>Work coordinates (optional)</td><td>On your phone only</td><td><strong>Yes</strong> — only when far from home, same way</td></tr>
+  <tr><td>An address you type</td><td><strong>Not stored</strong></td><td><strong>Yes</strong> — once, to turn it into coordinates (see 3)</td></tr>
   <tr><td>Settings (commute times, style, units)</td><td>On your phone only</td><td>No</td></tr>
   <tr><td>Evening feedback (“too cold / just right / too warm”)</td><td>On your phone only</td><td>No</td></tr>
   <tr><td>Your personal temperature offset</td><td>On your phone only</td><td>No</td></tr>
@@ -170,14 +186,15 @@
 <p><strong>There is no account.</strong> We do not collect your email, name, phone number, or
 advertising ID. There is no analytics SDK, no advertising SDK, and no crash reporting.</p>
 
-<h3>What leaves the phone — exactly two things</h3>
+<h3>What leaves the phone — these three</h3>
 <p><strong>1. Weather forecasts (Open-Meteo)</strong><br>
 To get a forecast we must say where. We send the home coordinates you set to
 <a href="https://open-meteo.com" rel="noopener">Open-Meteo</a>, rounded to four decimal places
 (about 11 m). No account, device identifier, or feedback is sent with it. Open-Meteo’s own terms
 apply: <a href="https://open-meteo.com/en/terms" rel="noopener">open-meteo.com/en/terms</a>.
 By default this happens at most once every three hours, while you use the app and when the
-home-screen widget refreshes.</p>
+home-screen widget refreshes. If you set a work location more than 20 km from home, we fetch one
+more forecast for that point (closer than that is the same forecast grid, so we don’t).</p>
 
 <p><strong>2. Map image (OpenStreetMap)</strong><br>
 The home-location map in Settings is fetched from the
@@ -188,18 +205,27 @@ device</strong>, on top of the downloaded picture. Zooming in narrows that cell,
 cell size is shown on screen. The image is fetched once and cached until you change your home
 location.</p>
 
+<p><strong>3. Address search (your phone’s map service)</strong><br>
+Text you type into “Search by address” is handed to <strong>your phone’s operating-system map
+service</strong> (Android’s Geocoder) to turn it into coordinates. The same service turns
+coordinates back into a place name. <strong>This happens only when you type an address or set a
+location.</strong> The address you type is <strong>never stored by the app.</strong> What we keep
+is the coordinates and a coarse place name derived from them (at the level of “Dacula, Georgia”).
+No street address or house number is retained anywhere. If you would rather not type an address,
+use “Use current location” — then no address text leaves the phone.</p>
+
 <h3>Permissions</h3>
 <div class="scroll">
 <table>
   <tr><th>Permission</th><th>Why</th></tr>
-  <tr><td>Approximate location</td><td>To set your home location once. We never request precise location</td></tr>
+  <tr><td>Approximate location</td><td>To set your home (and optionally work) location. We never request precise location</td></tr>
   <tr><td>Notifications</td><td>Morning briefing and the evening check-in</td></tr>
   <tr><td>Internet</td><td>Fetching forecasts and the map image</td></tr>
   <tr><td>Receive boot completed</td><td>So your notification times survive a phone restart</td></tr>
 </table>
 </div>
 <p>Location is read <strong>only when you tap “Use current location.”</strong> The app does not
-track you. You may also type coordinates manually instead of using GPS.</p>
+track you. You may also type an address or coordinates manually instead of using GPS.</p>
 
 <h3>Retention and deletion</h3>
 <p>Everything lives on your phone. <strong>Uninstalling the app deletes all of it.</strong>
